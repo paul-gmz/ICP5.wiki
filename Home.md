@@ -20,6 +20,14 @@ Part 2
 * `sqoop export --connect jdbc:mysql://localhost/petroldb --username root -password cloudera --table newPetrol --export-dir /user/hive/warehouse/petrol -m 1` using sqoop export command transfer data from hive table to mysql table.
 ![](https://github.com/paul-gmz/ICP5/blob/master/Documentation/2_3.PNG)
 
+Part 3
+* Statistic - `select distributor_name, sum(vol_out) from newPetrol where distributor_name='shell';` getting total volume out for shell distributor.
+![](https://github.com/paul-gmz/ICP5/blob/master/Documentation/3_1.PNG)
+*WordCount - `select distributor_name,count(distributor_name) from newPetrol where distributor_name= 'reliance';` getting the count of reliance distributor. 
+![](https://github.com/paul-gmz/ICP5/blob/master/Documentation/3_2.PNG)
+* Identifying pattern - `select distributor_name from newPetrol where distributor_name like '%e';` getting all the distributor name where it ends with e. It basically gave me all the reliance distributor. `select distributor_name,count(distributor_name) from newPetrol where distributor_name like '%e';` got the count of that to match with my previous query. Both produced the same result.
+![](https://github.com/paul-gmz/ICP5/blob/master/Documentation/3_3.PNG)
+![](https://github.com/paul-gmz/ICP5/blob/master/Documentation/3_4.PNG)
 
 ### Output
 * Part1 output(After exported from hdfs to mysql)
@@ -28,4 +36,6 @@ Part 2
 ![](https://github.com/paul-gmz/ICP5/blob/master/Documentation/2_4.PNG)
 
 ## Limitation/Issues
+I did have trouble transferring hive's complex types into mysql. I ended up going with a different dataset that did not have complex datatype. I did not encounter any issues with that.
 ## References
+https://www.tutorialspoint.com/sqoop/index.htm
