@@ -2,7 +2,7 @@
 ## Introduction
 Sqoop is used to transfer bulk data from Hadoop to relational databases. In this ICP, we are going to use sqoop to transfer data from Hive to MySQL. I performed several sqoop imports and exports to move data between hive and MySQL as well as performed queries on the table.  
 ### Input
-part 1
+Part 1
 * I created a MySql table "acad" and inserted some values.
  ![](https://github.com/paul-gmz/ICP5/blob/master/Documentation/1_1.PNG)
 * I used sqoop import to transfer the mysql table into HDFS.
@@ -10,8 +10,15 @@ part 1
 * After that, I imported the same mysql table into different folder queryResult. I have created a different mysql table employee1. Then I used sqoop export command to transfer data from hdfs to mysql new table (employee1).
 ![](https://github.com/paul-gmz/ICP5/blob/master/Documentation/1_3.PNG)
 
+Part 2
+*`create table petrol(distributor_id string, distributor_name string, amt_in string, amy_out string, vol_in int, vol_out int, year int) row format delimited fields terminated by ',' stored as textfile;` creating petrol table in hive.
+* `load data local inpath '/home/cloudera/Documents/Inclass/ICP5/petrol.txt' into table petrol;` Loading petrol data into the petrol table.
+* `create database petroldb;` creating "petroldb" database in mysql
+* `create table newPetrol(distributor_id VARCHAR(100), distributor_name VARCHAR(100), amt_int VARCHAR(100), amy_out VARCHAR(100), vol_in INT, vol_out INT, year INT);` creating a mysql table "newPetrol".
+
+
 ### Output
-part1 output
+Part1 output(After exported from hdfs to mysql)
 ![](https://github.com/paul-gmz/ICP5/blob/master/Documentation/1_4.PNG)
 ## Limitation/Issues
 ## References
