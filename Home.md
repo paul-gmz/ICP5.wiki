@@ -1,6 +1,6 @@
 # ICP5 (Hadoop and SQL Transfer Tool -Sqoop)
 ## Introduction
-Sqoop is used to transfer bulk data from Hadoop to relational databases. In this ICP, we are going to use sqoop to transfer data from Hive to MySQL. I perform several sqoop imports and exports to move data between hive and MySQL as well as perform queries.  
+Sqoop is used to transfer bulk data from Hadoop to relational databases. In this ICP, we are going to use sqoop to transfer data from Hive to MySQL. I perform several sqoop imports and exports to move data between hive and MySQL as well as performed queries on the table.  
 ### Input
 part 1
 * I created a MySql table "acad" and inserted some values.
